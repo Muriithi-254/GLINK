@@ -1,0 +1,134 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net: Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Hardened Global Helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'moses.muriithi05@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedUser() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // 3. Inquiry Validation Helpers (matched verbatim to firebase-blueprint.json)
+    function isValidInquiryTopic(topic) {
+      return topic in [
+        'Hotspot Access',
+        'Home PPPoE Setup',
+        'Coverage Inquiry',
+        'Technical Support',
+        'Other'
+      ];
+    }
+
+    function isValidInquiryStatus(status) {
+      return status in ['new', 'in_progress', 'resolved'];
+    }
+
+    function isValidInquiryCoreFields(data) {
+      return data.name is string
+        && data.name.size() >= 2
+        && data.name.size() <= 100
+        && data.phone is string
+        && data.phone.size() >= 9
+        && data.phone.size() <= 20
+        && data.phone.matches('^(\\+?[0-9]{9,15}|0[0-9]{8,10})$')
+        && data.topic is string
+        && isValidInquiryTopic(data.topic)
+        && data.message is string
+        && data.message.size() >= 5
+        && data.message.size() <= 2000
+        && data.status is string
+        && isValidInquiryStatus(data.status)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidInquiryCreate(data) {
+      return data.keys().hasAll(['name', 'phone', 'topic', 'message', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['name', 'phone', 'topic', 'message', 'status', 'createdAt', 'updatedAt'])
+        && isValidInquiryCoreFields(data)
+        && data.status == 'new'
+        && data.createdAt == request.time
+        && data.updatedAt == request.time;
+    }
+
+    function isValidInquiryUpdate(data) {
+      return data.keys().hasAll(['name', 'phone', 'topic', 'message', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['name', 'phone', 'topic', 'message', 'status', 'adminNotes', 'createdAt', 'updatedAt'])
+        && isValidInquiryCoreFields(data)
+        && (!('adminNotes' in data) || (data.adminNotes is string && data.adminNotes.size() <= 1000));
+    }
+
+    // 4. AdminUser Validation Helper
+    function isValidAdminUser(data, adminId) {
+      return data.keys().hasAll(['uid', 'email', 'role', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'email', 'role', 'createdAt'])
+        && data.uid is string
+        && data.uid == adminId
+        && isValidId(data.uid)
+        && data.email is string
+        && data.email.size() >= 3
+        && data.email.size() <= 254
+        && data.role == 'admin'
+        && data.createdAt is timestamp;
+    }
+
+    // 5. Collection Rules: /inquiries/{inquiryId}
+    match /inquiries/{inquiryId} {
+      allow get: if isValidId(inquiryId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(inquiryId) && isValidInquiryCreate(incoming());
+      allow update: if isValidId(inquiryId)
+        && isValidInquiryUpdate(incoming())
+        && isAdmin()
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNotes', 'updatedAt']);
+      allow delete: if isValidId(inquiryId) && isAdmin();
+    }
+
+    // 6. Collection Rules: /admins/{adminId}
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && (
+        (isVerifiedUser() && request.auth.uid == adminId) ||
+        isAdmin()
+      );
+      allow list: if isAdmin();
+      allow create: if isValidId(adminId)
+        && isValidAdminUser(incoming(), adminId)
+        && incoming().createdAt == request.time
+        && isAdmin();
+      allow update: if false;
+      allow delete: if isValidId(adminId) && isAdmin();
+    }
+  }
+}
