@@ -85,7 +85,7 @@ export default function HeroSection() {
               </h1>
 
               <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
-                Instant, highly affordable hotspot access in Maraba starting at{' '}
+                Instant, highly affordable hotspot access starting at{' '}
                 <span className="font-mono font-semibold text-[#368fe7] tabular-nums">
                   Ks 10/-
                 </span>

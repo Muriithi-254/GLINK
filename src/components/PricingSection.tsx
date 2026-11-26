@@ -23,7 +23,7 @@ export default function PricingSection() {
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <div>
             <p className="text-xs font-semibold tracking-wider text-[#ffffff]">
-              03. Transparent Pricing
+              01. Transparent Pricing
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#368fe7] sm:text-4xl [text-wrap:balance]">
               Simple Packages for Every Connection

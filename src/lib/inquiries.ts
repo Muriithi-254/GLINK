@@ -12,6 +12,7 @@ export const INQUIRY_CONSTRAINTS = {
     'Home PPPoE Setup',
     'Coverage Inquiry',
     'Technical Support',
+    'Visit Shop',
     'Other',
   ] as const,
   STATUSES: ['new', 'in_progress', 'resolved'] as const,

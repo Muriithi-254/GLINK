@@ -26,6 +26,7 @@ const TOPICS = new Set([
   'Home PPPoE Setup',
   'Coverage Inquiry',
   'Technical Support',
+  'Visit Shop',
   'Other',
 ]);
 const STATUSES = new Set(['new', 'in_progress', 'resolved']);

@@ -309,6 +309,7 @@ export default function TestimonialsAndSupport() {
                         <option value="Home PPPoE Setup">Home PPPoE Installation</option>
                         <option value="Coverage Inquiry">Coverage Inquiry</option>
                         <option value="Technical Support">Technical Support</option>
+                        <option value="Visit Shop">Visit Shop</option>
                         <option value="Other">Other</option>
                       </select>
                     </div>

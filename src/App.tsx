@@ -97,9 +97,9 @@ export default function App() {
 
               <main>
                 <HeroSection />
-                <SecurityAndStorySection />
+                <PricingSection />
 
-                {/* WhatsApp Channel Card placed between Security (2) and Plans (3) */}
+                {/* WhatsApp Channel Card placed between Plans and Security */}
                 <div className="border-b border-white/10 bg-black/35 py-8">
                   <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
                     <Reveal>
@@ -131,7 +131,7 @@ export default function App() {
                   </div>
                 </div>
 
-                <PricingSection />
+                <SecurityAndStorySection />
                 <GalleryCarousel />
                 <TestimonialsAndSupport />
               </main>

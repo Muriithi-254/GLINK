@@ -7,30 +7,11 @@ export default function Footer() {
 
   return (
     <footer className="bg-[#05080E]/85 py-12 text-slate-400 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-4 sm:px-6 md:flex-row md:items-center lg:px-8">
-        <div>
-          <a
-            href="#top"
-            aria-label="G-LINK Home"
-            className="inline-flex items-center"
-          >
-            {!logoError ? (
-              <img
-                src={IMAGES.logo}
-                alt="G-LINK Unlimited Connectivity"
-                referrerPolicy="no-referrer"
-                onError={() => setLogoError(true)}
-                className="h-14 w-auto object-contain"
-              />
-            ) : (
-              <span className="font-display text-lg font-extrabold tracking-tight text-white">
-                G-LINK
-              </span>
-            )}
-          </a>
-        </div>
-
-        <nav aria-label="Footer" className="flex flex-wrap items-center gap-6 text-sm text-[#368fe7]">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-4 sm:px-6 md:grid-cols-3 lg:px-8">
+        <nav
+          aria-label="Footer"
+          className="order-2 flex flex-wrap items-center justify-center gap-6 text-sm text-[#368fe7] md:order-1 md:justify-start"
+        >
           <a href="#plans" className="transition-colors hover:text-white">
             Plans
           </a>
@@ -53,7 +34,29 @@ export default function Footer() {
           </a>
         </nav>
 
-        <p className="text-xs text-slate-500">
+        <div className="order-1 flex justify-center md:order-2">
+          <a
+            href="#top"
+            aria-label="G-LINK Home"
+            className="inline-flex items-center"
+          >
+            {!logoError ? (
+              <img
+                src={IMAGES.logo}
+                alt="G-LINK Unlimited Connectivity"
+                referrerPolicy="no-referrer"
+                onError={() => setLogoError(true)}
+                className="h-14 w-auto object-contain"
+              />
+            ) : (
+              <span className="font-display text-lg font-extrabold tracking-tight text-white">
+                G-LINK
+              </span>
+            )}
+          </a>
+        </div>
+
+        <p className="order-3 text-center text-xs text-slate-500 md:text-right">
           &copy; {year} G-LINK. All rights reserved.
         </p>
       </div>
