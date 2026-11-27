@@ -1,10 +1,6 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { IMAGES } from '../data/glinkData';
-
-interface NavbarProps {
-  onConnectClick: () => void;
-}
+import { EXTERNAL_LINKS, IMAGES } from '../data/glinkData';
 
 const NAV_LINKS = [
   { label: 'Plans', href: '#plans' },
@@ -14,7 +10,7 @@ const NAV_LINKS = [
   { label: 'Support', href: '#support' },
 ];
 
-export default function Navbar({ onConnectClick }: NavbarProps) {
+export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [logoError, setLogoError] = useState(false);
 
@@ -57,13 +53,14 @@ export default function Navbar({ onConnectClick }: NavbarProps) {
 
         {/* Zone 3: Single primary CTA + Mobile Drawer Trigger */}
         <div className="flex items-center gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={onConnectClick}
-            className="hidden sm:inline-flex items-center justify-center rounded-lg bg-[#368FE7] px-4 py-2 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#1BA7F3] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          <a
+            href={EXTERNAL_LINKS.whatsappDirect}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex items-center justify-center rounded-lg bg-[#368FE7] px-4 py-2 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#1BA7F3] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             Get Connected
-          </button>
+          </a>
 
           <button
             type="button"
@@ -91,16 +88,15 @@ export default function Navbar({ onConnectClick }: NavbarProps) {
                 {link.label}
               </a>
             ))}
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onConnectClick();
-              }}
-              className="mt-2 flex min-h-11 w-full items-center justify-center rounded-lg bg-[#368FE7] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1BA7F3] cursor-pointer"
+            <a
+              href={EXTERNAL_LINKS.whatsappDirect}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileOpen(false)}
+              className="mt-2 flex min-h-11 w-full items-center justify-center rounded-lg bg-[#368FE7] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1BA7F3]"
             >
               Get Connected
-            </button>
+            </a>
           </nav>
         </div>
       )}

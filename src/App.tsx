@@ -93,7 +93,7 @@ export default function App() {
             </div>
 
             <div className="relative z-10">
-              <Navbar onConnectClick={() => handleOpenConnect(PLANS[0])} />
+              <Navbar />
 
               <main>
                 <HeroSection />
