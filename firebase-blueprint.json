@@ -25,6 +25,7 @@
             "Home PPPoE Setup",
             "Coverage Inquiry",
             "Technical Support",
+            "Visit Shop",
             "Other"
           ],
           "minLength": 1,
